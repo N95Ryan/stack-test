@@ -1,0 +1,16 @@
+# PostgreSQL local pour l'API (et pour les tests : tests.New crée une base par test).
+# Dans api/.env : DATABASE_URL=postgres://app:app@127.0.0.1:5432/app?sslmode=disable
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: app
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql
+
+volumes:
+  pgdata:
